@@ -29,4 +29,7 @@ Behind the page: the paper `../01_Submissions/Paper_DTC_ITG_Banking_v4_formatted
 - Do not upload PDFs of papers behind a paywall. Link the publisher page or a legal free copy.
 - Anything not yet checked is marked on the page. Change the mark only after the source has been opened.
 
-Nothing here has been published or sent.
+## Publishing
+
+- Repository: `https://github.com/anatshih/dtc-banking`
+- Live Page: `https://anatshih.github.io/dtc-banking/`
