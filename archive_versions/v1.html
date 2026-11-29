@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire, Version 1</title>
+<style>
+:root{
+  --paper:#f4f5f7; --card:#ffffff; --ink:#141b24; --muted:#5a6775; --rule:#d8dde3;
+  --accent:#0e5a5e; --accent-soft:#e3efef; --alt:#8a5a1c; --alt-soft:#f6ecdd;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151b; --card:#171e26; --ink:#e8edf2; --muted:#9aa7b4; --rule:#2a343f;
+    --accent:#5fb8ba; --accent-soft:#16302f; --alt:#d8a765; --alt-soft:#30261a; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 72px}
+.col{max-width:68ch}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.3rem,2.3vw,1.6rem);font-weight:600;line-height:1.25}
+h3{font-size:1.12rem;font-weight:600;line-height:1.3}
+h4{font-size:1rem;font-weight:600}
+p{margin:.7em 0}
+a{color:var(--accent);text-underline-offset:3px}
+
+header{border-bottom:1px solid var(--rule);padding:52px 0 28px;margin-bottom:42px}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;font-size:.9rem;color:var(--muted)}
+.meta div span{color:var(--ink);font-weight:500}
+
+section{margin:0 0 54px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:22px}
+.sec-num{font-family:var(--display);font-size:.95rem;color:var(--muted);font-weight:600}
+
+.titlecard{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:4px;padding:28px 30px}
+.titlecard .lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.titlecard h3{font-size:1.4rem;line-height:1.35;margin-top:12px}
+.titlecard .sub{font-size:.93rem;color:var(--muted);margin-top:12px}
+.flag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--alt);background:var(--alt-soft);border-radius:3px;padding:2px 8px;letter-spacing:.03em}
+
+.diagram{width:100%;overflow-x:auto;margin-top:8px}
+.diagram svg{display:block;width:100%;height:auto;min-width:372px}
+.node rect{fill:var(--card);stroke:var(--rule);stroke-width:1.4;transition:stroke .15s,fill .15s}
+.node text{font-family:var(--body);font-size:11.5px;fill:var(--ink);font-weight:500}
+.node.hot rect{stroke:var(--accent);stroke-width:2;fill:var(--accent-soft)}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible rect{stroke:var(--ink);stroke-width:2.4}
+.node.prop rect{stroke:var(--alt);stroke-dasharray:4 3}
+.flow{stroke:var(--muted);stroke-width:1.5;fill:none}
+.flow.dash{stroke-dasharray:5 4}
+.flow.prop{stroke:var(--alt);stroke-dasharray:4 3;stroke-width:1.8}
+.flow.direct{stroke-width:1.2}
+.frame{fill:var(--paper);stroke:var(--rule);stroke-width:1.2}
+.caplabel{font-family:var(--body);font-size:9.5px;fill:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.caplabel.prop{fill:var(--alt)}
+.detail{margin-top:14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-height:104px}
+.detail .dh{font-family:var(--display);font-weight:600;font-size:1rem}
+.detail .role{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+.detail dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;font-variant-numeric:tabular-nums}
+.hint{font-size:.78rem;color:var(--muted);margin-top:8px}
+
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.9rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:460px}
+caption{text-align:left;font-size:.8rem;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--rule)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:.73rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--paper)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody th{font-weight:500;color:var(--muted)}
+table.audit{min-width:720px}
+.bad{color:var(--alt);font-weight:600}
+.srcnote{font-size:.86rem;color:var(--muted);margin-top:10px;max-width:80ch}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:26px}
+.stat{background:var(--card);padding:18px 20px}
+.stat .v{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat .l{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:.8rem;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:3px 9px;color:var(--muted)}
+.chips li.wb{color:var(--ink)}
+.evgrid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:24px}
+@media(min-width:860px){.evgrid{grid-template-columns:repeat(3,1fr);gap:24px}}
+.ev{border-top:2px solid var(--accent);padding-top:14px}
+.ev h4{margin-bottom:8px}
+.ev p{margin:0;font-size:.92rem}
+.caveat{margin-top:26px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--alt);border-radius:4px;padding:18px 20px;font-size:.9rem;max-width:84ch}
+.caveat p{margin:0}
+.caveat p + p{margin-top:8px}
+
+.notes{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.notes .row{background:var(--card);padding:20px 22px}
+.notes h4{font-family:var(--display);font-size:1.06rem;font-weight:600;margin:0 0 8px}
+.notes p{margin:0;font-size:.93rem}
+.notes p + p{margin-top:8px}
+
+.opts{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+@media(min-width:780px){.opts{grid-template-columns:1fr 1fr}}
+.optbox{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px 24px}
+.optbox.rec{border-left:3px solid var(--accent)}
+.optbox .tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:10px}
+.optbox.rec .tag{color:var(--accent)}
+.optbox h4{margin-bottom:8px}
+.optbox p{margin:0;font-size:.92rem}
+.optbox p + p{margin-top:8px}
+.optbox .cost{font-size:.84rem;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+
+.chain{width:100%;overflow-x:auto;margin-top:10px}
+.chain svg{display:block;width:100%;height:auto;min-width:620px}
+.cbox rect{fill:var(--card);stroke:var(--rule);stroke-width:1.3}
+.cbox.end rect{stroke:var(--alt);stroke-width:2;fill:var(--alt-soft)}
+.cbox text{font-family:var(--body);font-size:10px;fill:var(--ink)}
+.cbox .s{fill:var(--muted);font-size:9px}
+
+.refgroup{margin-bottom:34px}
+.refgroup > h3{font-size:1.05rem;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.ref{padding:16px 0;border-bottom:1px solid var(--rule)}
+.ref:last-child{border-bottom:none}
+.ref .cite{font-size:.9rem;line-height:1.5}
+.ref .why{font-size:.86rem;color:var(--muted);margin:6px 0 0}
+.lks{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.lk{display:inline-block;font-size:.76rem;font-weight:500;padding:3px 10px;border-radius:3px;border:1px solid var(--rule);text-decoration:none;color:var(--muted);background:var(--card);white-space:nowrap}
+a.lk:hover{border-color:var(--accent);color:var(--accent)}
+a.lk.open{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+a.lk.local{border-color:var(--alt);color:var(--alt);background:var(--alt-soft)}
+span.lk.wall{border-style:dashed}
+.lkey{font-size:.84rem;color:var(--muted);margin:0 0 26px;max-width:76ch}
+footer{border-top:1px solid var(--rule);padding-top:22px;font-size:.86rem;color:var(--muted);max-width:76ch}
+
+@media print{
+  body{background:#fff}
+  .titlecard,.notes .row,.tablewrap,.optbox,.caveat{break-inside:avoid}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.fixbox{margin-top:22px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--alt);border-radius:4px;padding:18px 22px;font-size:.92rem}
+.fixbox h4{font-family:var(--display);font-size:1.02rem;margin:0 0 8px}
+.fixbox ol{margin:0;padding-left:20px}
+.fixbox li + li{margin-top:6px}
+.rq{font-family:var(--display);font-size:1.2rem;line-height:1.4;margin-top:10px}
+.titlecard .lab + .lab{margin-top:18px}
+.oneline{background:var(--accent-soft);border-radius:4px;padding:14px 18px;margin-top:22px;font-size:.95rem;max-width:84ch}
+.v1note{background:var(--alt-soft);border:1px solid var(--rule);border-radius:4px;padding:10px 14px;font-size:.86rem;margin:18px 0 0}
+
+/* version switcher */
+.vbar{position:sticky;top:0;z-index:20;margin:0 -20px 0;padding:9px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-bottom:1px solid var(--rule);background:var(--card)}
+.vbar .vtag{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.vbtn{display:inline-flex;align-items:baseline;gap:7px;font-size:.8rem;font-weight:500;text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);background:var(--paper);white-space:nowrap}
+.vbtn b{font-size:.92rem;font-weight:700}
+.vbtn:hover{border-color:var(--ink);color:var(--ink)}
+.vbtn.on{cursor:default}
+.vbtn.on.v2{background:var(--accent);border-color:var(--accent);color:#fff}
+.vbtn.on.v1{background:var(--alt);border-color:var(--alt);color:#fff}
+.vbtn.on:hover{color:#fff}
+.vwhat{font-size:.78rem;color:var(--muted);flex:1 1 100%}
+body.is-v2{border-top:5px solid var(--accent)}
+body.is-v1{border-top:5px solid var(--alt)}
+@media print{.vbar{position:static}}
+</style></head>
+<body class="is-v1"><div class="wrap">
+<div class="vbar"><span class="vtag">You are reading</span>
+<a class="vbtn" href="index.html"><b>Version 3</b> Every item traced to a source</a>
+<a class="vbtn" href="v2.html"><b>Version 2</b> Revised after your review</a>
+<span class="vbtn on v1"><b>Version 1</b> As first submitted</span>
+<span class="vwhat">This page records what was first submitted, so it can be compared with Version 2. It is rebuilt from the submitted files. The original wording of every item is kept.</span></div>
+<header><div class="eyebrow">Doctoral seminar &middot; Research Seminar I &middot; Version 1</div>
+<h1>Digital Transformation Capabilities and Organizational Performance: The Mediating Role of IT Governance in the Palestinian Banking Sector</h1>
+<p class="col" style="font-size:1.05rem;color:var(--muted);margin-top:14px">The first submission: the paper, the 45-question survey, and a source map for the items.</p>
+<div class="meta"><div>Prepared by <span>Ahmad Awni Al-Natsheh</span></div><div>Supervisor <span>Dr. Husam Al-Rajoub</span></div></div></header>
+<section><div class="sec-head"><span class="sec-num">01</span><h2>What was submitted</h2></div>
+<div class="notes"><div class="row"><h4>The paper</h4><p>Introduction, research problem, importance, six objectives, one main question with four sub-questions, hypotheses, theory (Dynamic Capabilities, Resource-Based View, IT Governance), a construct table and a reference list.</p></div>
+<div class="row"><h4>Hypotheses as numbered</h4><p><strong>H2 (main):</strong> capabilities are positively related to performance and IT governance mediates this. <strong>H1a:</strong> capabilities to performance. <strong>H1b:</strong> capabilities to IT governance. <strong>H1c:</strong> IT governance to performance. <strong>H1d:</strong> IT governance mediates.</p></div>
+<div class="row"><h4>The survey</h4><p>Eight background questions, 40 scale items on a 5-point agreement scale, and five supplementary questions.</p></div>
+<div class="row"><h4>The source map</h4><p>Each block of items was linked to papers. Warner &amp; W&auml;ger (2019) was listed with "Table 4 (Measurement items for digital dynamic capabilities)". Version 2 shows that this does not hold.</p></div>
+<div class="row"><h4>Reports</h4><p>Similarity report: 15%, of which 13% was matched text with no citation or quotation marks. AI-writing report: below the 20% display limit.</p></div></div></section>
+<section><div class="sec-head"><span class="sec-num">02</span><h2>The 40 items, original wording</h2></div><div class="tablewrap" style="margin-top:14px"><table><caption>Digital sensing, items 1 to 5</caption><tbody><tr><th class="num">1</th><td>My bank continuously monitors FinTech market trends and emerging technologies.</td></tr><tr><th class="num">2</th><td>My bank actively gathers intelligence on changing customer preferences in digital banking.</td></tr><tr><th class="num">3</th><td>My bank regularly scans the competitive landscape for digital innovations.</td></tr><tr><th class="num">4</th><td>My bank identifies new digital opportunities before competitors do.</td></tr><tr><th class="num">5</th><td>My bank uses customer feedback and data analytics to sense market changes.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>Digital seizing, items 6 to 10</caption><tbody><tr><th class="num">6</th><td>My bank rapidly prototypes and launches new digital banking tools.</td></tr><tr><th class="num">7</th><td>My bank effectively allocates resources to capture digital opportunities.</td></tr><tr><th class="num">8</th><td>My bank has the managerial capability to start new digital business models.</td></tr><tr><th class="num">9</th><td>My bank quickly adapts its service delivery when digital opportunities arise.</td></tr><tr><th class="num">10</th><td>My bank invests in training employees to seize digital opportunities.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>Digital reconfiguring, items 11 to 15</caption><tbody><tr><th class="num">11</th><td>My bank continuously restructures its business processes to adapt to digital changes.</td></tr><tr><th class="num">12</th><td>My bank promotes a digital culture and mindset among employees.</td></tr><tr><th class="num">13</th><td>My bank effectively reallocates human and technological resources across departments.</td></tr><tr><th class="num">14</th><td>My bank encourages cross-functional collaboration for digital initiatives.</td></tr><tr><th class="num">15</th><td>My bank regularly updates its technology infrastructure to support digital transformation.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>IT governance, structural, items 16 to 20</caption><tbody><tr><th class="num">16</th><td>My bank has a Board-level IT oversight committee.</td></tr><tr><th class="num">17</th><td>My bank has a designated Chief Information Security Officer (CISO) or equivalent.</td></tr><tr><th class="num">18</th><td>My bank has a Chief Digital Officer (CDO) or similar executive responsible for digital initiatives.</td></tr><tr><th class="num">19</th><td>Roles and responsibilities for IT decision-making are clearly defined in my bank.</td></tr><tr><th class="num">20</th><td>My bank&#x27;s board of directors is actively involved in IT governance decisions.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>IT governance, process, items 21 to 25</caption><tbody><tr><th class="num">21</th><td>My bank follows formal processes for reviewing and approving IT investments.</td></tr><tr><th class="num">22</th><td>My bank uses recognized IT governance frameworks (e.g., COBIT, ISO 27001, ITIL).</td></tr><tr><th class="num">23</th><td>My bank has clear Service Level Agreements (SLAs) for IT services.</td></tr><tr><th class="num">24</th><td>My bank conducts comprehensive cyber-risk audits regularly.</td></tr><tr><th class="num">25</th><td>IT projects in my bank are aligned with the overall business strategy.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>IT governance, relational, items 26 to 30</caption><tbody><tr><th class="num">26</th><td>There is active communication between IT teams and business units in my bank.</td></tr><tr><th class="num">27</th><td>Business and IT leaders in my bank share a common vision for digital transformation.</td></tr><tr><th class="num">28</th><td>My bank fosters strategic alliances between business and IT functions.</td></tr><tr><th class="num">29</th><td>There is a high level of trust between business and IT departments in my bank.</td></tr><tr><th class="num">30</th><td>My bank encourages knowledge sharing between IT and business personnel.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>Financial performance, items 31 to 35</caption><tbody><tr><th class="num">31</th><td>My bank has achieved satisfactory Return on Assets (ROA) over the past three years.</td></tr><tr><th class="num">32</th><td>My bank has achieved satisfactory Return on Equity (ROE) over the past three years.</td></tr><tr><th class="num">33</th><td>My bank has improved its Cost-to-Income efficiency ratio over the past three years.</td></tr><tr><th class="num">34</th><td class="bad">My bank&#x27;s digital investments have contributed positively to financial performance.</td></tr><tr><th class="num">35</th><td class="bad">My bank has reduced unnecessary technology spending through effective IT governance.</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:14px"><table><caption>Operational and non-financial performance, items 36 to 40</caption><tbody><tr><th class="num">36</th><td>My bank has high customer retention rates.</td></tr><tr><th class="num">37</th><td>My bank has high customer satisfaction indices.</td></tr><tr><th class="num">38</th><td>My bank maintains strong regulatory compliance.</td></tr><tr><th class="num">39</th><td>My bank ensures high service availability and minimal downtime.</td></tr><tr><th class="num">40</th><td class="bad">My bank has enhanced its brand trust through digital transformation.</td></tr></tbody></table></div><p class="srcnote">Items 34, 35 and 40 (marked) state that digital transformation or IT governance caused the result. They were rewritten in Version 2.</p></section><footer><p>Version 2, after the review, is at <a href="index.html">index.html</a>.</p></footer></div></body></html>
