@@ -1,35 +1,44 @@
 # Supervisor page
 
-One page for my supervisor. It holds two views of the same study, with a button at the top to switch between them.
-
-- **Before** — the first submission, exactly as he reviewed it: the paper in full and the 40-item questionnaire. Nothing in it is corrected.
-- **After** — the revised study: points to discuss, the answer to each of his ten review points, the errors an outside audit found, the seven decisions taken, the paper in full, the questionnaire in full (Arabic, English and the researcher register), and the measures, sources, limits and references.
-
-The paper and the questionnaire open and close with a click, so the page is short until something is needed.
+One page for the supervisor. It answers his review comment by comment, then shows the errors found and corrected, the model, the method, the full paper, the instrument, and what is still open.
 
 - Course: Research Seminar I
-- Supervisor: Dr. Hussam Rajoub
+- Supervisor: Dr. Husam Al-Rajoub
 - Programme: PhD, Palestine Polytechnic University
-- Author: Ahmad Awni Nutsheh
+- Researcher: Ahmad Awni Al-Natsheh
+
+The paper and the questionnaire open and close with a click, so the page stays short until something is needed.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page. Two views, before and after. All styles and script are inside it. |
-| `archive_versions/` | Earlier pages, kept as a record and not linked from the page: `v1.html`, `v2.html`, `v3.html` and `index_v4_detail.html`. |
+| `index.html` | The page. All styles and script are inside it. |
+| `archive_versions/` | Earlier pages, kept as a record and not linked from the page. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
-Behind the page: the paper `../01_Submissions/Paper_DTC_ITG_Banking_v4_formatted.docx`, the questionnaire `../02_Instrument/Questionnaire_v4_formatted.docx`, and the item workbook `../02_Instrument/DTC_Items_v9.xlsx`.
+Behind the page: the paper, both versions of the questionnaire, and the item workbook. Clean copies of those, without version numbers in their filenames, are kept separately for sending.
+
+## What is on the page
+
+1. **Reply to your comments** — every comment, what was asked, what changed, and where. Entries that need something from the supervisor are marked.
+2. **Errors found and corrected** — including one error in the model itself and two references removed after reading them.
+3. **Question and model** — the figure, with clickable boxes giving each construct's scale, item count, referent and format.
+4. **Method in brief** — design, frame, sample size, estimator, clustering, validation, timing, and the participant flow figure.
+5. **The paper in full.**
+6. **The instrument** — the English questionnaire, the Arabic questionnaire, and the source register with the CHECK flags.
+7. **Still open** — the items that are bracketed in the paper and the questionnaire.
 
 ## Rules
 
-- Keep every page the supervisor has read. Move the old one into `archive_versions/` and put the new one at `index.html`.
-- The two views must stay in step with the Word files: the page is generated from them, so regenerate the page after any change to the paper or the questionnaire.
+- No version numbers on the page. It reads as one thing: the review, and what changed in response.
+- Keep every page the supervisor has read. Copy the old one into `archive_versions/` and put the new one at `index.html`.
+- The page is generated from the Word files. Regenerate it after any change to the paper or the questionnaire.
 - Do not upload PDFs of papers behind a paywall. Link the publisher page or a legal free copy.
-- Anything not yet checked is marked on the page. Change the mark only after the source has been opened.
+- Anything not yet confirmed is marked on the page. Change the mark only after it has been confirmed.
 
 ## Publishing
 
 - Repository: `https://github.com/anatshih/dtc-banking`
-- Live Page: `https://anatshih.github.io/dtc-banking/`
+- Live page: `https://anatshih.github.io/dtc-banking/`
+- `git push` is blocked from the working environment, so uploads go through the repository's web interface: Add file → Upload files → commit directly to `main`.
